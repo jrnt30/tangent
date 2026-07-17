@@ -10,6 +10,7 @@
   },
   "condition": {
     "urlFilter": "||chatgpt.com/*",
-    "resourceTypes": ["sub_frame"]
+    "resourceTypes": ["sub_frame"],
+    "initiatorDomains": ["chatgpt.com"]
   }
 }]

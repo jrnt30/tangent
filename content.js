@@ -300,7 +300,7 @@
           <path d="M7,12 C7,12 7,15 11,15 L17,15 L17,17.5"/>
           <circle cx="17" cy="20" r="2.5" fill="#d97706" stroke="none"/>
         </svg>
-        <span class="thread-tab-text" title="${contextSnippet}">${displayText}</span>
+        <span class="thread-tab-text"></span>
       </div>
       <button class="thread-tab-close" title="Close thread">
         <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -309,6 +309,12 @@
         </svg>
       </button>
     `;
+
+    // Set via DOM properties, not innerHTML — contextSnippet is arbitrary
+    // page-selected text and must never be parsed as HTML/attributes.
+    const textEl = tab.querySelector('.thread-tab-text');
+    textEl.textContent = displayText;
+    textEl.title = contextSnippet;
 
     // Click tab to expand
     tab.querySelector('.thread-tab-content').addEventListener('click', () => {
