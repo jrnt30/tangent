@@ -403,7 +403,8 @@
     panel.querySelector('.thread-panel-close').addEventListener('click', () => closePanel(panelId));
     panel.querySelector('.thread-panel-minimize').addEventListener('click', () => minimizePanel(panelId));
     panel.querySelector('.thread-open-tab').addEventListener('click', () => {
-      window.open('https://claude.ai/new', '_blank');
+      const newTabUrl = PLATFORM === 'claude' ? 'https://claude.ai/new' : 'https://chatgpt.com/';
+      window.open(newTabUrl, '_blank', 'noopener');
       closePanel(panelId);
     });
 
